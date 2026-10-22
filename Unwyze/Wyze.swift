@@ -991,7 +991,9 @@ private class CentralDelegate: NSObject, CBCentralManagerDelegate, @unchecked Se
 		advertisementData: [String: Any],
 		rssi: NSNumber
 	) {
-		let model = (advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data).flatMap(ScaleModel.init)
+		let model = (advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data).flatMap {
+			ScaleModel(manufacturerData: $0)
+		}
 		scanContinuation?.yield(Peripheral(model: model, cbPeripheral: peripheral, central: self))
 	}
 
