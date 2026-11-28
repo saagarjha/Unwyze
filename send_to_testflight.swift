@@ -369,6 +369,7 @@ struct API {
 	}
 
 	enum ScreenshotDisplayType: String, Codable {
+		case APP_IPHONE_DUO
 		case APP_IPHONE_67
 		case APP_IPHONE_65
 		case APP_IPHONE_61
@@ -650,7 +651,8 @@ for set in sets {
 }
 
 let screenshots = [
-	("iPhone 17 Pro Max", API.ScreenshotDisplayType.APP_IPHONE_67),
+	("iPhone Duo", API.ScreenshotDisplayType.APP_IPHONE_DUO),
+	("iPhone 18 Pro Max", API.ScreenshotDisplayType.APP_IPHONE_67),
 	("iPad Pro 13-inch (M5)", API.ScreenshotDisplayType.APP_IPAD_PRO_3GEN_129),
 ]
 
