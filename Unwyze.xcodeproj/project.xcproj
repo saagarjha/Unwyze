@@ -1,0 +1,92 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    { "name": "Debug", "file": { "anchor": "Unwyze", "relative-path": "Debug.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "Unwyze", "relative-path": "Release.xcconfig" } },
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "files": [
+    {
+      "kind": "folder",
+      "path": "Unwyze",
+      "target-membership": [
+        "Unwyze",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Unwyze",
+          "exclusions": [
+            "Debug.xcconfig",
+            "Deployment.xcconfig",
+            "Release.xcconfig",
+            "Shared.xcconfig",
+            "Unwyze.xcconfig",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "UnwyzeUITests",
+      "target-membership": [
+        "UnwyzeUITests",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "UnwyzeUITests",
+          "exclusions": [
+            "UnwyzeUITests.xcconfig",
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/Unwyze.app", "id": "498465202F8A7AB300F94E98", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/UnwyzeUITests.xctest", "id": "4965153B2F8D195B00D7091B", "type": "wrapper.cfbundle", "index": false },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "Unwyze",
+      "id": "4984651F2F8A7AB300F94E98",
+      "product": "Products/Unwyze.app",
+      "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "Unwyze", "relative-path": "Unwyze.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "Unwyze", "relative-path": "Unwyze.xcconfig" } },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    }, {
+      "name": "UnwyzeUITests",
+      "id": "4965153A2F8D195B00D7091B",
+      "product": "Products/UnwyzeUITests.xctest",
+      "product-type": "bundle.ui-testing",
+      "test-host-target": "Unwyze",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "UnwyzeUITests", "relative-path": "UnwyzeUITests.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "UnwyzeUITests", "relative-path": "UnwyzeUITests.xcconfig" } },
+      ],
+      "dependencies": [
+        "Unwyze",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+    },
+  ],
+  "last-upgrade": "27.2",
+  "last-swift-update": "26.5",
+}
